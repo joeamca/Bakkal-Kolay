@@ -6,15 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.sheetjs.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream:; connect-src 'self' https://mvonvaoatjhfmezlidrv.supabase.co wss://mvonvaoatjhfmezlidrv.supabase.co https://cdn.sheetjs.com https://cdnjs.cloudflare.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Bakkal Kolay</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f6b55">
+<meta name="theme-color" content="#1f7a4c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bakkal Kolay">
 <meta name="application-name" content="Bakkal Kolay">
 <link rel="apple-touch-icon" href="icons/kolay-180.png">
 <link rel="icon" type="image/png" href="icons/kolay-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: tek sütun telefon uygulaması, altta sabit sekme çubuğu; sayılar fiş gibi mono */
 :root{
@@ -833,9 +831,118 @@ html.kolay nav.tabs button[data-tab="sor"]{--tc:var(--c3)}
 }
 body.kb .paybar{bottom:0}
 @media (max-width:899px){ html.big .paybar .pbt span{font-size:14px} html.big .paybar .pbt b{font-size:24px} html.big .paybar button{min-height:60px;font-size:17px} html.big .pos.hasbar{padding-bottom:84px} }
+/* ===== Sade tema: düz renkler, gölge ve renk geçişi yok, telefonun kendi yazı tipi =====
+   Tek ana renk (yeşil) düğmelerde ve seçili sekmede. Kırmızı/turuncu sadece uyarı ve para çıkışı için.
+   Bu blok en sonda durur; üstteki eski tema kurallarını ezer. */
+:root,html.kolay{
+  --bg:#f3f2ee; --card:#ffffff; --ink:#1c1c1a; --muted:#5f5e58; --line:#e2e0d8;
+  --accent:#1f7a4c; --accent-ink:#ffffff; --accent-soft:#e5f0e9;
+  --warn:#8a5600; --warn-soft:#faefd8; --bad:#b42318; --bad-soft:#fbe8e5;
+  --c1:#2b7d50; --c2:#c4841a; --c3:#c0392b; --c4:#2f5f9e; --c5:#7c7b74; --c6:#7a4f8c; --c7:#1f7a4c; --c8:#3a78ad;
+  --shadow:none;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]),html.kolay:not([data-theme="light"]){
+  --bg:#141413; --card:#1e1e1c; --ink:#edece7; --muted:#a6a59e; --line:#31302c;
+  --accent:#5fbf86; --accent-ink:#0b1810; --accent-soft:#1a2e22;
+  --warn:#e9b45a; --warn-soft:#33270f; --bad:#f08b80; --bad-soft:#3a1c19;
+  --c1:#5fbf86; --c2:#e9b45a; --c3:#f08b80; --c4:#86aee6; --c5:#8f8e87; --c6:#c3a0d6; --c7:#5fbf86; --c8:#7fb5e0; --shadow:none}}
+:root[data-theme="dark"],html.kolay[data-theme="dark"]{
+  --bg:#141413; --card:#1e1e1c; --ink:#edece7; --muted:#a6a59e; --line:#31302c;
+  --accent:#5fbf86; --accent-ink:#0b1810; --accent-soft:#1a2e22;
+  --warn:#e9b45a; --warn-soft:#33270f; --bad:#f08b80; --bad-soft:#3a1c19;
+  --c1:#5fbf86; --c2:#e9b45a; --c3:#f08b80; --c4:#86aee6; --c5:#8f8e87; --c6:#c3a0d6; --c7:#5fbf86; --c8:#7fb5e0; --shadow:none}
+body{font-family:var(--display);-webkit-font-smoothing:antialiased}
+.num,.qty,.buyN,.tile .tn{font-variant-numeric:tabular-nums}
+
+/* Başlık: düz yazı; küçük üst satır büyük harf değil */
+header.top h1{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor;letter-spacing:-.01em}
+header.top h3{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--muted)}
+h3{text-transform:none;letter-spacing:0;font-size:15px}
+
+/* Kartlar ve kutucuklar: beyaz, ince çizgi, gölge yok */
+.card,.mtile,.btile,.tile,.pcard,.kstat,.ktile,.ksum button,.ktoday button,.kother,.kcash,.kustep,.kwelcome{
+  box-shadow:none!important;border-radius:14px}
+.mtile:has(.bi),.btile:has(.bi),.ktile,.kstat,.kcash,.rpush{background:var(--card)!important;border:1px solid var(--line)!important}
+.ktile,.kgrid .ktile{border-radius:14px}
+.mtile:active,.btile:active,.ktile:active,.kstat:active,.kcta:active,.ksell:active,.kother:active{transform:none;background:var(--bg)!important}
+
+/* Simge kutuları: kendi renginin açık tonu üstünde koyu simge (renk geçişi, gölge yok) */
+.bi{background:color-mix(in srgb,var(--bc) 13%,var(--card))!important;color:var(--bc)!important;box-shadow:none!important;border-radius:12px}
+:root[data-theme="dark"] .bi{background:color-mix(in srgb,var(--bc) 20%,var(--card))!important;color:var(--bc)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bi{background:color-mix(in srgb,var(--bc) 20%,var(--card))!important;color:var(--bc)!important}}
+.icon .f,.bi .icon .f{fill-opacity:0}
+
+/* Düğmeler: düz, tek renk */
+button,.btn{border-radius:12px}
+button.primary{background:var(--accent)!important;border-color:var(--accent)!important;box-shadow:none!important;color:var(--accent-ink)}
+button.primary:active{background:color-mix(in srgb,var(--accent) 85%,#000)!important}
+.pstep button{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.pstep{border-radius:14px}
+.pstep button{border-radius:10px}
+
+/* Büyük "Satış Yap" ve "Başla" düğmeleri: düz yeşil, parıltı yok */
+.ksell,.kcta{background:var(--accent)!important;box-shadow:none!important;color:var(--accent-ink)!important;border-radius:16px}
+.ksell .kse,.kctai{background:rgba(255,255,255,.16);border-radius:12px}
+:root[data-theme="dark"] .ksell .kse,:root[data-theme="dark"] .kctai{background:rgba(0,0,0,.14)}
+.ksell .icon,.kctai .icon{color:currentColor}
+
+/* Karşılama */
+.kwart{background:none!important;width:auto;height:auto}
+.kwart span{background:var(--accent-soft)!important;color:var(--accent)!important;box-shadow:none!important;border-radius:16px}
+.ksteps li{background:var(--bg)}
+.ksteps li span{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+
+/* Kasa, kâr, özet sayıları: beyaz kart, sayı renkli */
+.kcash b{color:var(--ink)}
+.kstat b{color:var(--ink)}
+.knet{border:1px solid var(--line)}
+.knet.good{background:var(--accent-soft);color:var(--accent)}
+.knet.bad{background:var(--bad-soft);color:var(--bad)}
+.ksum b.pos,.ktoday b.pos,.num.pos{color:var(--accent)}
+.kcntbox,.kuscan{background:var(--bg)!important}
+.kuscan{border-color:var(--line)!important}
+.kustep:focus-within{box-shadow:none!important;border-color:var(--accent)!important}
+.pdup{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,var(--line))}
+.pask{box-shadow:none!important}
+.kusave{background:var(--bg)}
+
+/* Alt menü: gri simgeler, seçili olan yeşil; her sekmeye ayrı renk yok */
+nav.tabs{box-shadow:none;border-top:1px solid var(--line)}
+nav.tabs button,html.kolay nav.tabs button{--tc:var(--accent)!important}
+nav.tabs button svg{color:var(--muted)}
+nav.tabs button[aria-current="page"]{color:var(--accent)}
+nav.tabs button[aria-current="page"] svg{background:var(--accent-soft);color:var(--accent)}
+
+/* Seçim düğmeleri */
+.seg{border-radius:12px}
+.seg button{border-radius:9px}
+.chip,.pill{font-weight:600}
+
+/* Rehber düğmesi ve uyarı kutuları sade */
+html.kolay #guideBtn{background:var(--card);color:var(--ink);border-color:var(--line)}
+.notice,.note{border-radius:12px}
+.toast{border-radius:12px}
+#savedPill{box-shadow:none;border:1px solid color-mix(in srgb,#000 10%,var(--accent))}
+#ptr{box-shadow:none}
+.paybar{box-shadow:none}
+.dyseg button.on{background:var(--accent);color:var(--accent-ink)}
+
+/* Üst başlık: uygulama adı ve düğmeler üstte aynı satırda, sayfa adı altta tam genişlikte (kelime bölünmesin) */
+header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px}
+header.top>div:first-child{display:contents}
+header.top h3{grid-row:1;grid-column:1;min-width:0}
+header.top>.row{grid-row:1;grid-column:2}
+header.top h1{grid-row:2;grid-column:1/-1;font-size:28px;line-height:1.15}
+html.kolay header.top h1{font-size:30px}
+@media (max-width:480px){header.top .today{display:none}}
+header.top h3{white-space:nowrap}
+.knet{gap:12px;flex-wrap:wrap}
+.knet b{white-space:nowrap;margin-left:auto}
 </style>
 
-<noscript><style>.wrap,nav.tabs,#toast{display:none!important}</style><div style="max-width:560px;margin:24px auto;padding:20px;font:18px/1.5 system-ui,sans-serif;background:#fff;border:2px solid #0f6b55;border-radius:14px;color:#1d2421"><b style="font-size:22px">Bakkal Kolay</b><p>Bu dosya burada çalışmıyor. Aşağıdaki düğmeye bas, uygulama tarayıcıda açılsın.</p><a href="https://joeamca.github.io/Bakkal-Kolay/" style="display:block;text-align:center;background:#0f6b55;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:20px">Uygulamayı aç</a><p style="font-size:15px;color:#5f6b66;overflow-wrap:anywhere">Açılmazsa bu adresi Chrome ya da Safari'ye yaz:<br>https://joeamca.github.io/Bakkal-Kolay/</p></div></noscript>
+<noscript><style>.wrap,nav.tabs,#toast{display:none!important}</style><div style="max-width:560px;margin:24px auto;padding:20px;font:18px/1.5 system-ui,sans-serif;background:#fff;border:2px solid #1f7a4c;border-radius:14px;color:#1d2421"><b style="font-size:22px">Bakkal Kolay</b><p>Bu dosya burada çalışmıyor. Aşağıdaki düğmeye bas, uygulama tarayıcıda açılsın.</p><a href="https://joeamca.github.io/Bakkal-Kolay/" style="display:block;text-align:center;background:#1f7a4c;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:20px">Uygulamayı aç</a><p style="font-size:15px;color:#5f6b66;overflow-wrap:anywhere">Açılmazsa bu adresi Chrome ya da Safari'ye yaz:<br>https://joeamca.github.io/Bakkal-Kolay/</p></div></noscript>
 <div class="wrap">
   <header class="top">
     <div><h3>Bakkal Kolay <span id="today" class="today"></span></h3><h1 id="pageTitle">Bugün</h1></div>
@@ -877,7 +984,7 @@ function isDark(){ const p = themePref(); return p==="dark" || (p==="auto" && sy
 function applyTheme(){
   const p = themePref(), r = document.documentElement;
   if (p==="auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", p);
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", isDark() ? "#121614" : "#0f6b55");
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", isDark() ? "#141413" : "#1f7a4c");
   const b = document.getElementById("themeBtn");
   if (b){ const d = isDark(), t = d ? "Gündüz moduna geç" : "Gece moduna geç"; b.innerHTML = d ? SUN_SVG : MOON_SVG; b.setAttribute("aria-label", t); b.title = t; }
 }
